@@ -1,6 +1,6 @@
 name = "boletin-vidi"
 main = "worker.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-12-30"
 
 # Ejecución diaria automática: 11:00 UTC = 7:00 AM VET (GMT-4)
 [triggers]
@@ -9,4 +9,13 @@ crons = ["0 11 * * *"]
 # Espacio de almacenamiento KV para evitar noticias duplicadas
 [[kv_namespaces]]
 binding = "VIDI_HISTORY"
-id = "TU_NAMESPACE_ID_AQUI"
+id = "c11c1d634d684788a2d1c77ce84e69a3"
+
+# Observabilidad: logs y trazas en Cloudflare
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
